@@ -1,0 +1,12 @@
+{
+  "name": "csc6129-review",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "package": "node build.cjs && python3 package.py"
+  },
+  "dependencies": {
+    "katex": "0.16.47",
+    "marked": "15.0.12"
+  }
+}
