@@ -1,0 +1,87 @@
+/* One layout for the comparison, the watch and the printable sheet. */
+.methods .reader{max-width:54rem}
+.guide-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.1em;line-height:1.4}
+.guide-index a{display:flex;align-items:center;gap:.62em;padding:.64em .14em;border-bottom:1px solid var(--line);font-weight:580}
+.serial{font:500 .9em var(--mono);color:var(--muted)}
+.orientation{margin:1.2em 0 .6em}
+.methods h3{margin:1.6em 0 .6em}
+.methods .group{margin-top:1.65em}
+.methods p a{text-decoration:underline;text-underline-offset:.17em;text-decoration-color:#82afa4}
+.methods table{margin:.45em 0 1em;table-layout:fixed}
+.methods th:first-child{width:22%}
+.methods .cols-3 th:nth-child(2){width:37%}
+.methods td,.methods th{padding:.62em .58em}
+.methods td:first-child strong{color:var(--key)}
+.methods table .eq.wrapped{text-align:left}
+.methods .cols-3 td:nth-child(2){background:#f7faf9}
+.recall,.experiment>div{display:flex;gap:.38em;align-items:center;flex-wrap:wrap}
+.recall{justify-content:flex-end;margin-top:.85em}
+.methods :is(.recall,.experiment) button,.uncover{font-weight:550;font-size:.95em;line-height:1.25;background:white;color:var(--key);border:1px solid #b1c9c1;border-radius:.32em;min-height:2.3em;padding:.28em .78em}
+.methods :is(.recall,.experiment) button[aria-pressed=true]{color:#fff;border-color:var(--key);background:var(--key)}
+.methods td.masked{position:relative}
+td.masked>.val{visibility:hidden}
+.uncover{position:absolute;inset:0;width:100%;height:100%;color:var(--key);font-weight:600;background:#eef5f2;border-radius:0;border:2px solid white}
+.experiment{margin:1em 0 .4em;display:flex;align-items:center;gap:.65em 1.15em;flex-wrap:wrap}
+.experiment button:disabled{opacity:.55;cursor:default}
+.experiment label{display:inline-flex;align-items:center;gap:.3em;min-height:2.4em;cursor:pointer}
+.experiment input{accent-color:var(--key);margin:0}
+#observation{color:var(--key);flex:1 0 100%;margin:.16em 0}
+.methods .changed{background:#e2f4ec}
+.methods .changed td:first-child{font-weight:700}
+.experiment+table th:first-child{width:23%}
+.experiment+table th:nth-child(2){width:43%}
+.experiment+table td:nth-child(n+3){font-weight:650;color:var(--key)}
+@media(hover:hover){
+  .guide-index a:hover,.methods :is(.recall,.experiment) button[aria-pressed=false]:hover,.uncover:hover{background:#e3f2ed}
+}
+@media(max-width:780px){
+  .guide-index{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8em}
+}
+@media screen and (max-width:680px){
+  .methods table,.methods table :is(tbody,tr,td){display:block}
+  .methods table thead{display:none}
+  .methods table tr{border-bottom:1px solid var(--line);padding:.38em 0}
+  .methods table td{border:none;padding:.32em .25em;min-height:1.6em}
+  .methods table td:first-child{font-weight:600}
+  .methods td:first-child br{display:none}
+  .methods td:first-child strong{display:inline-block;margin-right:.4em}
+  .methods .cols-4 .col{display:inline;color:var(--muted);margin-right:.55em}
+  .methods .cols-4 td:first-child .col{display:none}
+}
+@media screen and (max-width:360px){
+  .methods .guide-index{grid-template-columns:1fr;line-height:1.22}
+  .guide-index a{padding:.28em 0;min-height:1.55rem}
+  .methods .group,.methods h3,.orientation{margin-top:.75em}
+  .methods :is(.recall,.experiment) button{padding:.26em .32em;min-height:1.63rem;font-size:.98em}
+  .recall{gap:.2em;justify-content:flex-start}
+  .recall button{flex:1}
+  .experiment{gap:.3em}
+  .experiment>div{width:100%;gap:.22em}
+  .experiment strong{margin-right:auto}
+}
+.methods td.masked{min-height:2.65em}
+.forced .methods .guide-index{grid-template-columns:1fr}
+.forced .methods td{border:none;padding:.3em}
+.forced .methods .cols-3 .col{display:none}
+.forced .methods td:first-child strong{display:inline-block;margin-right:.4em}
+.forced .methods td:first-child br{display:none}
+@media print{
+  .recall,.uncover,.experiment{display:none}
+  td.masked>.val{visibility:visible}
+  .methods td{font-size:.92em}
+}
+
+.guide-index .serial{flex:none;white-space:nowrap}
+.methods code{font-size:.91em;background:#f0f4f2;color:#1e5046;white-space:pre-wrap;overflow-wrap:anywhere}
+.methods .cols-3 td code{display:inline-block;background:none;font-size:.88em;max-width:100%;line-height:1.45;margin:.22em 0 .04em}
+.methods .cols-3 .col{display:none}
+.methods .cols-3 td:first-child .val{font-weight:500}
+@media screen and (max-width:360px){
+  .experiment [data-choice]{min-width:2.55em}
+  .methods .cols-3 td code{font-size:.98em}
+  .methods .cols-3 td{padding:.24em .08em}
+  .methods .cols-3 tr{padding:.4em 0}
+}
+@media print{
+  .methods td.masked .val{visibility:visible}
+}

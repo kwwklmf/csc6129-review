@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
 ZIP = SITE / "csc6129-offline.zip"
 WEEKS = ["3", "4-5", "6", "7", "8", "9", "10", "11", "12"]
-HTML = ["index.html", "topics.html", "sample-final.html", "exercises.html"]
+HTML = ["index.html", "topics.html", "sample-final.html", "exercises.html", "methods.html"]
 HTML += [f"lecture-{w}.html" for w in WEEKS]
-ASSETS = ["reader.css", "compact.css", "reader.js", "search.js", ".nojekyll"]
+ASSETS = ["reader.css", "compact.css", "reader.js", "search.js", "methods.css", "methods.js", ".nojekyll"]
 FILES = sorted(HTML + ASSETS)
 
 
@@ -64,7 +64,7 @@ for page in pages.values():
 index = json.loads((SITE / "search.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))
 for item in index:
     pages["index.html"].verify(item["url"], pages)
-assert len({i["url"] for i in index}) == len(index) == 123
+assert len({i["url"] for i in index}) == len(index) == 134
 lectures = [p for n, p in pages.items() if n.startswith("lecture")]
 assert sum(p.proofs for p in lectures) == 53
 assert sum(p.open for p in lectures) == 23

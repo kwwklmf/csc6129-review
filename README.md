@@ -1,11 +1,12 @@
 # CSC6129 强化学习期末复习
 
-[总目录](https://kwwklmf.github.io/csc6129-review/) · [手表模式](https://kwwklmf.github.io/csc6129-review/?view=compact) · [离线 ZIP](https://kwwklmf.github.io/csc6129-review/csc6129-offline.zip)
+[方法与公式对照](https://kwwklmf.github.io/csc6129-review/methods.html) · [总目录](https://kwwklmf.github.io/csc6129-review/) · [手表模式](https://kwwklmf.github.io/csc6129-review/?view=compact) · [离线 ZIP](https://kwwklmf.github.io/csc6129-review/csc6129-offline.zip)
 
 本网站依据 Fall 2026 的 *Topics Included in the Final Exam* 第 3–6 页整理。范围表使用 Week 和 ID，本站按原编号和 PDF 页码定位。Week 4–5 使用合并版，Week 10 使用修订版。Week 3–12 共 9 份考内讲义，19 个 ID，228 个指定页码，含课件提纲页。
 
 | 可编辑源文件 | 内容 |
 |---|---|
+| [methods.md](content/methods.md) | 11 组方法与公式对照，含双向默写和路口数值实验 |
 | [scope.md](content/scope.md) | 原始考纲编号、页码、英文标题及中文复习目标 |
 | [lecture-*.md](content/) | 53 个知识点，含 20 组伪代码及时间与空间代价 |
 | [assignments.md](content/assignments.md) | 两份作业，6 道原题及 24 个计分小问，另含零分思考题 |

@@ -152,7 +152,7 @@ function page(file,title,cls,lead,main) {
 <link rel="stylesheet" href="reader.css">
 <link id="compact" rel="stylesheet" href="compact.css" media="screen and (max-width:360px)">
 <script>if(new URLSearchParams(location.search).get('view')==='compact'){document.getElementById('compact').media='screen';document.documentElement.className='forced'}</script>
-<script defer src="reader.js"></script>
+<script defer src="reader.js"></script>${cls==='methods'?'\n<link rel="stylesheet" href="methods.css"><script defer src="methods.js"></script>':''}
 </head>
 <body id="top" class="${cls}">
 <header><div class="bar"><a class="brand" href="index.html" aria-label="CSC6129 强化学习总目录">${logo}<span>CSC6129</span></a><nav aria-label="主导航">${nav}</nav></div></header>
@@ -170,7 +170,7 @@ const homeLinks=choices.map(([u,label,n],i)=>`<a href="${u}" class="${i===0?'pri
 const rows=lectures.map(l=>`<div class="directory"><a class="title" href="${l.file}"><strong><span>Lecture </span>${l.no}</strong><span>${l.title}</span><span class="arr">›</span></a><div class="numbers">${l.groups.map(g=>link(l.file+'#id-'+g.id,String(g.id))).join('')}</div>${link(l.file+'#toc',String(l.items.length),'count')}</div>`).join('\n')
 page('index.html','强化学习 · 总目录','home',intro('强化学习','Reinforcement Learning')+
   `<p class="summary">Week 3–12 · 19 个考纲编号 · 53 个知识点与英文推导</p>`,
-  `<div class="choices">${homeLinks}</div>
+  `<div class="choices">${homeLinks}<a class="method-link" href="methods.html"><strong>方法与公式对照</strong><span>看公式认方法 · 看名字写公式</span><b>11 组 →</b></a></div>
   <div class="directory legend"><span>分讲目录</span><span>考纲 ID</span><span>条目</span></div>
   ${rows}
   <section class="notes"><h2>考试说明</h2><p>正式期末考试共 5 题，100 分，限时 2 小时。不得使用计算器和小抄，分数与根式保留精确值。随课提供的 Sample Final 是 3 题缩编样卷。</p>
@@ -196,7 +196,45 @@ function extraExercise(p){
     ${fold('answer',true,'解题思路与分步解答',`<div class="steps"><h4>思路</h4>${md(why)}<h4>解答</h4>${md(steps)}<div class="final"><h4>最终答案</h4>${md(answer)}</div></div>`,'解答')}
     <div class="related">${cross(ids)}</div>${back('题号目录',link('#practice','自测目录'))}</article>`
 }
-const refs=g=>[false,true].map(isPractice=>{
+const guideSource=read('methods')
+const guide=blocks(guideSource).map(([[heading],text])=>{
+  const tags=text.match(/^<!-- ([a-z-]+) \| ([\d,]+) \| (.+?) -->\n/)
+  assert(tags,heading)
+  const [,key,indices,label]=tags
+  const ids=num(indices)
+  ids.forEach(group)
+  return {key,ids,label,heading,text:text.slice(tags[0].length).trim()}
+})
+assert.equal(guide.length,11)
+assert.equal(new Set(guide.map(g=>g.key)).size,guide.length)
+assert.deepEqual(new Set(guide.flatMap(g=>g.ids)), new Set(scope.map(g=>g.id)))
+const mainComparison={10:'prediction',19:'policy',22:'feedback',28:'group'}
+const guideLinks = id => guide.filter(g=>g.ids.includes(id) && g.key!=='ratios' && (!mainComparison[id]||mainComparison[id]===g.key))
+  .map(g=>link('methods.html#'+g.key,g.label))
+function guidePage(){
+  const example=`<div class="experiment" hidden>
+    <div role="group" aria-label="在 B 抽中的动作"><strong>实际选中</strong><button data-choice="right" aria-pressed="true">右</button><button data-choice="left" aria-pressed="false">左</button></div>
+    <div role="group" aria-label="策略在 B 选左的概率"><strong>选左概率</strong>${[25,50,75].map(p=>`<button data-prob="${p}" aria-pressed="${p===50}">${p}%</button>`).join('')}</div>
+    <div><label><input type="checkbox" id="terminal"> 到 B 就终止</label><button id="restore">重置</button></div>
+    <p role="status" id="observation"></p>
+  </div>`
+  const start=before(guideSource,'##').replace(/^# .+$/m,'').trim()
+  const toc=`<nav id="toc" class="guide-index" aria-label="公式目录">${guide.map(g=>link('#'+g.key,span('serial',g.heading.slice(0,2))+g.label)).join('')}${link('#compare',span('serial','↳')+'路口手算')}</nav>`
+  const sections=guide.map(g=>{
+    addResult('methods.html#'+g.key,'公式对照 · '+g.label,'方法辨认 · ID '+g.ids.join(', '),g.ids,g.text)
+    const sources=g.ids.map(id=>{
+      const x=group(id)
+      return link(x.file+'#id-'+id,`W${x.week} · ID ${id} · pp. ${pdf(x.pages)}`)
+    }).join(' / ')
+    const body=md(g.text).replace('<!-- demo -->',example).replace('<h3>同一条记录','<h3 id="compare">同一条记录')
+    return `<section class="group" id="${g.key}"><h2>${g.heading}</h2>${body}
+    <div class="related">课件与推导 ${sources}</div>${back('公式目录')}</section>`
+  })
+  page('methods.html','方法与公式对照','methods',intro('方法与公式对照','','CSC6129 · Week 3–12 · AI 整理'),
+    toc+`<div class="orientation">${md(start)}</div>`+sections.join('\n'))
+}
+
+const refs=g=>`<div class="related">公式对照 ${guideLinks(g.id).join(' / ')}</div>`+[false,true].map(isPractice=>{
   const set=g.refs.filter(x=>!!x.practice===isPractice)
   if(!set.length)return ''
   return `<div class="related">${isPractice?'补充自测':'对应题目'} ${set.map(r=>link(r.href,r.code)).join(' ')}</div>`
@@ -282,8 +320,9 @@ page('sample-final.html','2026 期末样卷','exam',intro('期末样卷','Sample
   `<p class="muted">缩编样卷，附卷内参考答案。正式考试为 5 题、100 分。英文短答默认显示，详解由 AI 按参考答案补全。</p>
   ${questionGuide(exam)}${controls('详解')}
   <div class="cover">${english(cover)}</div>${exam.map(question).join('\n')}`)
-assert.equal(search.length,123)
+guidePage()
+assert.equal(search.length,123+guide.length)
 write('search.js','window.CSC6129 = '+JSON.stringify(search)+';')
 fs.writeFileSync('docs/.nojekyll','')
-for(const f of ['reader.css','compact.css','reader.js'])fs.copyFileSync('assets/'+f,'docs/'+f)
+for(const f of ['reader.css','compact.css','reader.js','methods.css','methods.js'])fs.copyFileSync('assets/'+f,'docs/'+f)
 console.log({pages:pages.length,scope:scope.length,pdfPages:pageCount,items:allItems.length,open:allItems.filter(i=>i.open).length,algorithms:allItems.filter(i=>i.algo).length,formulas,search:search.length})
